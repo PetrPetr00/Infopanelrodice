@@ -87,12 +87,13 @@ def main():
             hits[r["trip_id"]] = (int(r["stop_sequence"]), r["departure_time"] or r["arrival_time"], r.get("pickup_type") or "0")
     print("spojů přes zastávku:", len(hits))
     # 2. průchod: poslední zastávka spoje (vyřadit spoje, které tu končí; cíl pro prázdný headsign)
-    last = {}
+    last, nxt = {}, {}
     for r in rd(z, "stop_times.txt"):
         t = r["trip_id"]
         if t in hits:
             s = int(r["stop_sequence"])
             if t not in last or s > last[t][0]: last[t] = (s, r["stop_id"])
+            if s > hits[t][0] and (t not in nxt or s < nxt[t][0]): nxt[t] = (s, r["stop_id"])   # další zastávka = směr
     # 4) kalendář
     cal, exc = {}, collections.defaultdict(dict)
     if "calendar.txt" in z.namelist():
@@ -127,7 +128,7 @@ def main():
             if not head and t in last: head = names.get(last[t][1], "")
             if head.lower().startswith(TOWN.lower() + ","): head = head[len(TOWN) + 1:].strip()
             if "," in head: head = head.split(",")[-1].strip()                     # „Poruba, Vřesinská“ -> „Vřesinská“
-            key = (line, dirn)
+            key = (line, names.get(nxt[t][1], "") if t in nxt else dirn)
             g = groups.setdefault(key, {"l": line, "h": collections.Counter(), "t": []})
             g["h"][head] += 1
             g["t"].append(tsec(dep) // 60)
