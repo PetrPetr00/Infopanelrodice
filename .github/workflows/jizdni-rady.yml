@@ -1,7 +1,7 @@
 name: Jízdní řády (A. Poledníka)
 on:
   schedule:
-    - cron: "17 1 * * *"      # každou noc ~2:17 / 3:17 našeho času
+    - cron: "17 1 * * *"      # každou noc (~2:17 našeho času)
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,7 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Stáhnout GTFS a vybrat zastávku
+      - name: Stáhnout GTFS (veřejný týdenní release tangero/jizdni-rady-czech-republic)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list -R tangero/jizdni-rady-czech-republic -L 3
+          TAG=$(gh release list -R tangero/jizdni-rady-czech-republic -L 1 --json tagName -q '.[0].tagName')
+          gh release view "$TAG" -R tangero/jizdni-rady-czech-republic --json assets -q '.assets[] | "\(.name) \(.size)"'
+          gh release download "$TAG" -R tangero/jizdni-rady-czech-republic -p '*.zip' -D dl
+          ls -la dl
+          F=$(ls -S dl/*.zip | head -1); mv "$F" gtfs.zip
+      - name: Vybrat zastávku
         run: python3 tools/jr.py
       - name: Uložit
         run: |

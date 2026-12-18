@@ -14,6 +14,11 @@ def norm(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
     return "".join(ch for ch in s if ch.isalnum())
 
+class PrefZip:
+    def __init__(self, z, pre): self.z, self.pre = z, pre
+    def open(self, n): return self.z.open(self.pre + n)
+    def namelist(self): return [n[len(self.pre):] for n in self.z.namelist() if n.startswith(self.pre)]
+
 def rd(z, name):
     with z.open(name) as f:
         yield from csv.DictReader(io.TextIOWrapper(f, "utf-8-sig"))
@@ -40,6 +45,19 @@ def main():
     if not os.path.exists(path):
         print("stahuji", URL); urllib.request.urlretrieve(URL, path)
     z = zipfile.ZipFile(path)
+    names_ = z.namelist()
+    if "stops.txt" not in names_:                       # balík s více datasety → vybrat sloučený (merged)
+        inner = sorted([n for n in names_ if n.endswith(".zip")], key=lambda n: ("merged" not in n.lower(), "mhd" not in n.lower(), n))
+        st = sorted([n for n in names_ if n.endswith("stops.txt")], key=lambda n: ("merged" not in n.lower(), "mhd" not in n.lower(), n))
+        print("obsah balíku:", names_[:40])
+        if st:
+            pre = st[0][:-len("stops.txt")]
+            z = PrefZip(z, pre); print("používám složku", pre)
+        elif inner:
+            print("používám vnořený", inner[0])
+            z = zipfile.ZipFile(io.BytesIO(z.read(inner[0])))
+        else:
+            sys.exit("v balíku chybí GTFS")
     # 1) zastávka
     want, town = norm(STOP), norm(TOWN)
     stops, names = set(), {}
