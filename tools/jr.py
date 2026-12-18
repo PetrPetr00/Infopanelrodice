@@ -5,7 +5,7 @@ Spouští GitHub Action každou noc – jízdní řády se tak samy aktualizují
 import csv, io, json, os, sys, zipfile, datetime, unicodedata, urllib.request, collections
 
 URL = os.environ.get("GTFS_URL", "https://www.spojenka.cz/jrdata/jizdnirady-gtfs.zip")
-STOP = os.environ.get("STOP_NAME", "A. Poledníka")       # název zastávky (část názvu)
+STOP = os.environ.get("STOP_NAME", "Poledníka")         # část názvu zastávky (GTFS: „Ostrava, Dubina, Antonína Poledníka“)
 TOWN = os.environ.get("STOP_TOWN", "Ostrava")
 DAYS = 8
 OUT = "tt"
@@ -20,6 +20,11 @@ class PrefZip:
     def namelist(self): return [n[len(self.pre):] for n in self.z.namelist() if n.startswith(self.pre)]
 
 def rd(z, name):
+    import gzip
+    if name not in z.namelist() and name + ".gz" in z.namelist():     # stop_times.txt.gz
+        with z.open(name + ".gz") as raw, gzip.open(raw) as f:
+            yield from csv.DictReader(io.TextIOWrapper(f, "utf-8-sig"))
+        return
     with z.open(name) as f:
         yield from csv.DictReader(io.TextIOWrapper(f, "utf-8-sig"))
 
@@ -48,7 +53,7 @@ def main():
     names_ = z.namelist()
     if "stops.txt" not in names_:                       # balík s více datasety → vybrat sloučený (merged)
         inner = sorted([n for n in names_ if n.endswith(".zip")], key=lambda n: ("merged" not in n.lower(), "mhd" not in n.lower(), n))
-        st = sorted([n for n in names_ if n.endswith("stops.txt")], key=lambda n: ("merged" not in n.lower(), "mhd" not in n.lower(), n))
+        st = sorted([n for n in names_ if n.endswith("stops.txt")], key=lambda n: ("mhd" not in n.lower(), "merged" not in n.lower(), n))
         print("obsah balíku:", names_[:40])
         if st:
             pre = st[0][:-len("stops.txt")]
@@ -121,6 +126,7 @@ def main():
             line = line.lstrip("O") if line[:1] == "O" and line[1:].isdigit() else line
             if not head and t in last: head = names.get(last[t][1], "")
             if head.lower().startswith(TOWN.lower() + ","): head = head[len(TOWN) + 1:].strip()
+            if "," in head: head = head.split(",")[-1].strip()                     # „Poruba, Vřesinská“ -> „Vřesinská“
             key = (line, dirn)
             g = groups.setdefault(key, {"l": line, "h": collections.Counter(), "t": []})
             g["h"][head] += 1
