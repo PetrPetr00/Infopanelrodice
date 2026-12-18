@@ -1,0 +1,1 @@
+# Infopanelrodice
