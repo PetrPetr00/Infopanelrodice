@@ -1,4 +1,4 @@
-# INFOPANEL pro rodiče – v1.32
+# INFOPANEL pro rodiče – v1.33
 
 LaskaKit ESPD-3.5" ESP32-S3, naležato 480×320.
 
@@ -25,7 +25,7 @@ Na tabuli je:
 Fotka a radar se samy střídají: každých 5 minut jedna fotka (20 s) a mezi nimi radar (20 s). Když se blíží srážky, ukáže se radar 2× častěji. Interval jde změnit na webu.
 
 ## První nahrání (kabelem, Arduino IDE)
-1. Ve Správci knihoven doinstalujte **PNGdec** (bitbank2). Ostatní knihovny už jsou ze synovy tabule (TFT_eSPI se Setup303, U8g2_for_TFT_eSPI, ArduinoJson, WiFiManager).
+1. Ve Správci knihoven doinstalujte **PNGdec** (bitbank2) **přesně ve verzi 1.1.6** (novější 1.1.7 neukáže radar). Ostatní knihovny už jsou ze synovy tabule (TFT_eSPI se Setup303, U8g2_for_TFT_eSPI, ArduinoJson, WiFiManager).
 2. Otevřete `Infopanel_rodice.ino`. Celý program je v `main.cpp`.
 3. Nastavení desky je stejné jako u syna: ESP32S3 Dev Module, Flash 16MB, PSRAM OPI, **Partition Scheme „16M Flash (3MB APP/9.9MB FATFS)“**.
 4. Po startu si tabule vytvoří Wi-Fi **Infopanel-nastaveni**. Připojte se k ní mobilem a vyberte svou síť.
