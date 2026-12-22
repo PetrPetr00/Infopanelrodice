@@ -1,4 +1,4 @@
-# INFOPANEL pro rodiče – v1.0
+# INFOPANEL pro rodiče – v1.27
 
 LaskaKit ESPD-3.5" ESP32-S3, naležato 480×320.
 
@@ -31,8 +31,17 @@ Radar se ukáže sám každých 6 minut na 20 s. Když se blíží srážky, uk�
 
 ## Wi-Fi rodičů (doma předem)
 Otevřete web **http://infopanel.local** a v kartě **Wi-Fi sítě** přidejte síť rodičů (název a heslo).
-Tabule si pamatuje až 4 sítě a připojí se k nejsilnější, kterou zná. U rodičů ji stačí zapojit do zásuvky.
+Tabule si pamatuje až 8 sítí a připojí se k nejsilnější, kterou zná. U rodičů ji stačí zapojit do zásuvky.
 Změna Wi-Fi přímo na tabuli: hned po zapnutí držte prst 2 s na displeji.
+
+### Nouzově přímo na displeji (bez mobilu i počítače)
+- Podržte prst asi 2 s na **modré hlavičce vpravo** (kde je ikonka Wi-Fi). Když je tabule bez Wi-Fi, stačí ťuknout na červený pruh dole.
+- Když tabule po zapnutí nenajde známou síť, ťukněte na **zadat na displeji**.
+- Vyberte síť, napište heslo a zvolte **doma** nebo **na dovolené**.
+
+## Upozornění na déšť
+Do kanálu vzkazů přijde zpráva, když se blíží déšť, sníh nebo bouřka: za jak dlouho, od kterého města, jak dlouho a jak silně. Druhá přijde, když přestane.
+Hlídá se místo, kde tabule právě je. V noci nechodí. Stav vypíše příkaz `dest`, vypnout jde na webu.
 
 ## Dovolená (cestovní režim)
 Na webu přidejte síť z dovolené (třeba mamčin hotspot) a **odškrtněte „síť doma“**.
@@ -51,7 +60,7 @@ Názvy obou kanálů najdete na webu tabule. Obsahují kód desky, takže je nik
   - Když zprávu začnete datem, uloží se jako **připomínka**, např. `24.12. 9:00 přijedeme na oběd` nebo `27.12. popelnice`.
   - Připomínka se ukáže v pruhu den předem od 15:00 a pak v daný den.
 - **…-sprava**: tabule sem hlásí zapnutí, problémy (odjezdy, počasí nebo radar nejdou) a každý den v 9:00 „vše OK“.
-  - Příkazy: `stav`, `restart`, `aktualizuj`, `radar`, `jas 50`, `nastaveni`, `nastav {"brDay":70}`, `pripominky`, `smaz pripominky`, `smaz vzkaz`, `vzkaz text`.
+  - Příkazy: `stav`, `restart`, `aktualizuj`, `radar`, `jas 50`, `nastaveni`, `nastav {"brDay":70}`, `pripominky`, `smaz pripominky`, `smaz vzkaz`, `vzkaz text`, `misto`, `fotka`, `fotky`, `smaz fotky`, `kalendar`, `dest`, `sport`, `tabulka`.
   - Příkazy starší než 10 minut se ignorují.
 
 ## Aktualizace
