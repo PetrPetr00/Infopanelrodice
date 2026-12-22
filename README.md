@@ -15,7 +15,7 @@ Na tabuli je:
 |---|---|
 | vlevo (hodiny/počasí) | radar na 40 s |
 | na radaru | přiblížit na Ostravsko / zpět celá ČR |
-| na radaru dole na pruh | zavřít radar |
+| na radaru „zpět“ (vlevo dole) nebo na pruh | zavřít radar |
 | vpravo (odjezdy) | další odjezdy do budoucna (po 30 s se samo vrátí) |
 | dole na pruh | další informace |
 | vzkaz | přečteno (do mobilu přijde „Přečteno“) |
