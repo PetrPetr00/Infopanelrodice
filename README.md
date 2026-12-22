@@ -1,4 +1,4 @@
-# INFOPANEL pro rodiče – v1.28
+# INFOPANEL pro rodiče – v1.27
 
 LaskaKit ESPD-3.5" ESP32-S3, naležato 480×320.
 
@@ -21,7 +21,7 @@ Na tabuli je:
 | vzkaz | přečteno (do mobilu přijde „Přečteno“) |
 | v noci | tabule se na 1 minutu rozsvítí |
 
-Radar se ukáže sám každých 6 minut na 20 s. Když se blíží srážky, ukáže se 2× častěji.
+Fotka a radar se samy střídají: každých 5 minut jedna fotka (20 s) a mezi nimi radar (20 s). Když se blíží srážky, ukáže se radar 2× častěji. Interval jde změnit na webu.
 
 ## První nahrání (kabelem, Arduino IDE)
 1. Ve Správci knihoven doinstalujte **PNGdec** (bitbank2). Ostatní knihovny už jsou ze synovy tabule (TFT_eSPI se Setup303, U8g2_for_TFT_eSPI, ArduinoJson, WiFiManager).
