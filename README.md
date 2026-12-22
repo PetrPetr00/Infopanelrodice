@@ -1,4 +1,4 @@
-# INFOPANEL pro rodiče – v1.34
+# INFOPANEL pro rodiče – v1.35
 
 LaskaKit ESPD-3.5" ESP32-S3, naležato 480×320.
 
