@@ -17,7 +17,7 @@ Na tabuli je:
 | na radaru | přiblížit na Ostravsko / zpět celá ČR |
 | na radaru „zpět“ (vlevo dole) nebo na pruh | zavřít radar |
 | vpravo (odjezdy) | další odjezdy do budoucna (po 30 s se samo vrátí) |
-| dole na pruh | další informace |
+| dole na pruh | další informace (na pranostiku = velkým písmem, pak „další“ / „zpět“) |
 | vzkaz | přečteno (do mobilu přijde „Přečteno“) |
 | podržet prst na fotce nebo na hodinách | galerie: ťuknutím vybrat fotky, pak „smazat vybrané“ |
 | v noci | tabule se na 1 minutu rozsvítí |
@@ -61,7 +61,7 @@ Názvy obou kanálů najdete na webu tabule. Obsahují kód desky, takže je nik
   - Když zprávu začnete datem, uloží se jako **připomínka**, např. `24.12. 9:00 přijedeme na oběd` nebo `27.12. popelnice`.
   - Připomínka se ukáže v pruhu den předem od 15:00 a pak v daný den.
 - **…-sprava**: tabule sem hlásí zapnutí, problémy (odjezdy, počasí nebo radar nejdou) a každý den v 9:00 „vše OK“.
-  - Příkazy: `stav`, `restart`, `aktualizuj`, `radar`, `jas 50`, `nastaveni`, `nastav {"brDay":70}`, `pripominky`, `smaz pripominky`, `smaz vzkaz`, `vzkaz text`, `misto`, `fotka`, `fotky`, `smaz posledni` (jen naposledy poslaná fotka), `smaz fotky` (všechny poslané), `kalendar`, `dest`, `sport`, `tabulka`.
+  - Příkazy: `stav`, `restart`, `aktualizuj`, `radar`, `jas 50`, `nastaveni`, `nastav {"brDay":70}`, `pripominky`, `smaz pripominky`, `smaz vzkaz`, `vzkaz text`, `misto`, `fotka`, `fotky`, `smaz posledni` (jen naposledy poslaná fotka), `smaz fotky` (všechny poslané), `kalendar`, `dest`, `sport`, `tabulka`, `pranostika` (ukáže dnešní pranostiky na tabuli i v mobilu).
   - Příkazy starší než 10 minut se ignorují.
 
 ## Aktualizace
@@ -79,4 +79,5 @@ Změřte teplotu teploměrem vedle tabule a korekci upravte na webu, nebo přík
 - počasí, srážky po 15 min a ovzduší: Open-Meteo
 - výstrahy ČHMÚ: meteoalarm.org
 - radar: opendata.chmi.cz (kompozit maxz)
+- pranostiky: česká Wikipedie (stránky jednotlivých dnů a měsíců, CC BY-SA 4.0)
 - mapa a svátky: z projektu MeteoPlaneRadar (chiptron.cz, MIT)
