@@ -25,7 +25,7 @@ Na tabuli je:
 | podržet prst na fotce nebo na hodinách | galerie: ťuknutím vybrat fotky, pak „smazat vybrané“ |
 | v noci | tabule se na 1 minutu rozsvítí |
 
-Fotka a radar se samy střídají: každých 5 minut jedna fotka (20 s) a mezi nimi radar (20 s). Když se blíží srážky, ukáže se radar 2× častěji. Interval jde změnit na webu.
+Radar se sám ukáže každých 5 minut (20 s). Fotky jsou od v1.49 vypnuté; zapnou se příkazem `fotky zap` (vypnou `fotky vyp`) nebo na webu a pak se s radarem střídají. Když se blíží srážky, ukáže se radar 2× častěji. Interval jde změnit na webu.
 
 ## První nahrání (kabelem, Arduino IDE)
 1. Ve Správci knihoven doinstalujte **PNGdec** (bitbank2) **přesně ve verzi 1.1.6** (novější 1.1.7 neukáže radar). Ostatní knihovny už jsou ze synovy tabule (TFT_eSPI se Setup303, U8g2_for_TFT_eSPI, ArduinoJson, WiFiManager).
