@@ -13,10 +13,13 @@ Na tabuli je:
 ## Ovládání na tabuli
 | Ťuknutí | Co se stane |
 |---|---|
-| vlevo (hodiny/počasí) | radar na 40 s |
+| hodiny nebo počasí | radar na 40 s |
+| **tramvaj** vpravo nahoře | odjezdy (po minutě se samy zavřou, „zpět“ vlevo dole) |
+| v odjezdech na spoj | jízdní řád linky na celý den |
 | na radaru | přiblížit na Ostravsko / zpět celá ČR |
 | na radaru „zpět“ (vlevo dole) nebo na pruh | zavřít radar |
-| vpravo (odjezdy) | další odjezdy do budoucna (po 30 s se samo vrátí) |
+| v odjezdech na modrý nadpis | další odjezdy do budoucna (po 30 s se samo vrátí) |
+| na zápas v dolním pruhu | nadcházející zápasy Vítkovic a Baníku |
 | dole na pruh | další informace (na pranostiku = velkým písmem, pak „další“ / „zpět“) |
 | vzkaz | přečteno (do mobilu přijde „Přečteno“) |
 | podržet prst na fotce nebo na hodinách | galerie: ťuknutím vybrat fotky, pak „smazat vybrané“ |
@@ -36,7 +39,7 @@ Tabule si pamatuje až 8 sítí a připojí se k nejsilnější, kterou zná. U 
 Změna Wi-Fi přímo na tabuli: hned po zapnutí držte prst 2 s na displeji.
 
 ### Nouzově přímo na displeji (bez mobilu i počítače)
-- Podržte prst asi 2 s na **modré hlavičce vpravo** (kde je ikonka Wi-Fi). Když je tabule bez Wi-Fi, stačí ťuknout na červený pruh dole.
+- Podržte prst asi 2 s na **tlačítku s tramvají** (kde je ikonka Wi-Fi). Když je tabule bez Wi-Fi, stačí ťuknout na červený pruh dole.
 - Když tabule po zapnutí nenajde známou síť, ťukněte na **zadat na displeji**.
 - Vyberte síť, napište heslo a zvolte **doma** nebo **na dovolené**.
 
@@ -61,7 +64,7 @@ Názvy obou kanálů najdete na webu tabule. Obsahují kód desky, takže je nik
   - Když zprávu začnete datem, uloží se jako **připomínka**, např. `24.12. 9:00 přijedeme na oběd` nebo `27.12. popelnice`.
   - Připomínka se ukáže v pruhu den předem od 15:00 a pak v daný den.
 - **…-sprava**: tabule sem hlásí zapnutí, problémy (odjezdy, počasí nebo radar nejdou) a každý den v 9:00 „vše OK“.
-  - Příkazy: `stav`, `restart`, `aktualizuj`, `radar`, `jas 50`, `nastaveni`, `nastav {"brDay":70}`, `pripominky`, `smaz pripominky`, `smaz vzkaz`, `vzkaz text`, `misto`, `fotka`, `fotky`, `smaz posledni` (jen naposledy poslaná fotka), `smaz fotky` (všechny poslané), `kalendar`, `dest`, `sport`, `tabulka`, `pranostika` (ukáže dnešní pranostiky na tabuli i v mobilu).
+  - Příkazy: `stav`, `restart`, `aktualizuj`, `radar`, `jas 50`, `nastaveni`, `nastav {"brDay":70}`, `pripominky`, `smaz pripominky`, `smaz vzkaz`, `vzkaz text`, `misto`, `fotka`, `fotky`, `smaz posledni` (jen naposledy poslaná fotka), `smaz fotky` (všechny poslané), `kalendar`, `dest`, `sport`, `zapasy` (nadcházející zápasy Vítkovic a Baníku), `tabulka`, `pranostika` (ukáže dnešní pranostiky na tabuli i v mobilu).
   - Příkazy starší než 10 minut se ignorují.
 
 ## Aktualizace
